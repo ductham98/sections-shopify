@@ -93,7 +93,7 @@ export function SectionMarketplace({ initialSections }: SectionMarketplaceProps)
       />
 
       {/* Main Two-Column Layout */}
-      <div className="flex-1 flex w-full max-w-[1600px] mx-auto">
+      <div className="flex-1 flex w-full max-w-[100%] mx-auto">
         {/* Left Sticky Sidebar (Desktop) */}
         <div className="w-[280px] xl:w-[300px] shrink-0 sticky top-14 h-[calc(100vh-56px)] overflow-y-auto bg-white border-r border-[#E5E5E5] hidden lg:block">
           <SectionSidebar
