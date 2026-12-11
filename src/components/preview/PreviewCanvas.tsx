@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { ViewportPreset, VIEWPORT_PRESETS } from "@/lib/preview/preview-types";
 import { DatasetId } from "@/lib/preview/mock-data/types";
-import { PreviewViewport } from "./PreviewViewport";
+import { MOBILE_CHASSIS_HEIGHT, PreviewViewport } from "./PreviewViewport";
 
 export interface PreviewCanvasProps {
   sectionId: string;
@@ -31,11 +31,11 @@ export function PreviewCanvas({
   fallbackHtml,
 }: PreviewCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [contentHeight, setContentHeight] = useState<number>(600);
+  const [contentHeight, setContentHeight] = useState(0);
   const [canvasDimensions, setCanvasDimensions] = useState({ width: 1200, height: 700 });
 
   // Current simulated viewport width
-  const viewportWidth = VIEWPORT_PRESETS[viewportPreset].width;
+  const { width: viewportWidth, type: viewportType } = VIEWPORT_PRESETS[viewportPreset];
 
   // Measure workspace canvas container dimensions
   useEffect(() => {
@@ -62,23 +62,6 @@ export function PreviewCanvas({
     };
   }, []);
 
-  // Listen to postMessage from sandboxed iframe for dynamic height changes
-  useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      if (
-        event.data &&
-        event.data.type === "shopify-preview-dimensions" &&
-        typeof event.data.height === "number" &&
-        event.data.height >= 20
-      ) {
-        setContentHeight(event.data.height);
-      }
-    };
-
-    window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
-  }, []);
-
   // Compute optimal Fit-to-View zoom
   const computeFitZoom = useCallback(
     (targetW: number, containerW: number) => {
@@ -101,31 +84,21 @@ export function PreviewCanvas({
     }
   }, [isFitToView, viewportWidth, canvasDimensions.width, computeFitZoom, onZoomChange]);
 
-  const handleHeightMeasured = useCallback((measured: number) => {
-    if (measured >= 20) {
-      setContentHeight(measured);
-    }
-  }, []);
-
-  // Physical layout dimensions for the display wrapper
+  // Reserve an entire preview screen for short sections and let tall sections extend it.
+  const frameChromeHeight = (viewportType === "mobile" ? MOBILE_CHASSIS_HEIGHT : 0) + 2;
+  const viewportHeight = Math.max(100, contentHeight, Math.floor(canvasDimensions.height / zoom) - frameChromeHeight);
   const displayW = Math.round(viewportWidth * zoom);
-  const displayH = Math.round(contentHeight * zoom);
+  const displayH = Math.round((viewportHeight + frameChromeHeight) * zoom);
 
   return (
     <div
       ref={containerRef}
       className="preview-canvas flex-1 w-full min-h-0 bg-[#F1F2F4] p-4 sm:p-8 overflow-y-auto overflow-x-hidden preview-scrollbar flex flex-col items-center"
     >
-      <div
-        className="preview-stage w-full flex flex-col items-center transition-all duration-150"
-        style={{
-          minHeight: "100%",
-          margin: contentHeight * zoom < canvasDimensions.height - 80 ? "auto 0" : "0",
-        }}
-      >
+      <div className="preview-stage flex min-h-full w-full shrink-0 flex-col items-center">
         {/* Physical layout wrapper that reserves exact scaled dimensions */}
         <div
-          className="preview-display-wrapper relative shrink-0 transition-[width,height] duration-150"
+          className="preview-display-wrapper relative my-auto shrink-0 transition-[width,height] duration-150"
           style={{
             width: `${displayW}px`,
             height: `${displayH}px`,
@@ -144,12 +117,12 @@ export function PreviewCanvas({
               sectionId={sectionId}
               viewportWidth={viewportWidth}
               viewportPreset={viewportPreset}
-              contentHeight={contentHeight}
+              viewportHeight={viewportHeight}
               refreshKey={refreshKey}
               selectedDataset={selectedDataset}
               productLimit={productLimit}
               settingsOverrides={settingsOverrides}
-              onHeightMeasured={handleHeightMeasured}
+              onHeightMeasured={setContentHeight}
               fallbackHtml={fallbackHtml}
             />
           </div>

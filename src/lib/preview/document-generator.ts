@@ -136,7 +136,7 @@ export function generatePreviewDocument(options: GenerateDocumentOptions): strin
   </style>
   ${sectionCss ? `<style id="shopify-section-styles">\n${sectionCss}\n</style>` : ""}
 </head>
-<body>
+<body class="shopify-preview-page">
   <div id="shopify-section-preview-root" class="shopify-section" data-section-id="${sectionId}">
     ${sanitizedHtml}
   </div>

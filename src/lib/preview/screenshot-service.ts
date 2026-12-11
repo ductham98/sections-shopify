@@ -26,6 +26,8 @@ export interface ScreenshotResult {
 }
 
 const PUBLIC_THUMBNAILS_DIR = path.join(process.cwd(), "public", "thumbnails");
+const PREVIEW_IMAGES_DIR = path.join(process.cwd(), "public", "preview-images");
+const SCREENSHOT_ORIGIN = "https://section-preview.invalid";
 
 let sharedBrowserInstance: Browser | null = null;
 
@@ -165,8 +167,15 @@ export async function generateSectionThumbnail(
     // Prevent esbuild/tsx __name injection issue in browser context
     await page.addInitScript("window.__name = (fn) => fn;");
 
-    // Load compiled HTML document
-    await page.setContent(compileResult.previewHtml, { waitUntil: "load" });
+    // Use the same image URLs as the live preview without starting a Next.js server.
+    await page.route(`${SCREENSHOT_ORIGIN}/`, (route) =>
+      route.fulfill({ contentType: "text/html; charset=utf-8", body: compileResult.previewHtml })
+    );
+    await page.route(/^https:\/\/section-preview\.invalid\/preview-images\/[a-z0-9-]+\.webp$/, (route) => {
+      const filename = path.basename(new URL(route.request().url()).pathname);
+      return route.fulfill({ path: path.join(PREVIEW_IMAGES_DIR, filename) });
+    });
+    await page.goto(SCREENSHOT_ORIGIN, { waitUntil: "load" });
 
     // Wait for fonts to be ready
     await page.evaluate(`
@@ -179,36 +188,21 @@ export async function generateSectionThumbnail(
       })()
     `);
 
-    // Wait for visible images to load, with naturalWidth check and timeout
+    // Load lazy images before capturing carousels and galleries.
     const imgReport = (await page.evaluate(`
       (async () => {
-        const images = Array.from(document.querySelectorAll("img"));
-        let loaded = 0;
-        let failed = 0;
-        const start = Date.now();
-
-        await Promise.all(
-          images.map((img) => {
-            if (img.complete && img.naturalWidth > 0) {
-              loaded++;
-              return Promise.resolve();
-            }
-            return new Promise((resolve) => {
-              const onDone = () => {
-                if (img.naturalWidth > 0) loaded++;
-                else failed++;
-                resolve();
-              };
-              img.addEventListener("load", onDone, { once: true });
-              img.addEventListener("error", onDone, { once: true });
-              setTimeout(onDone, 3500);
-            });
-          })
-        );
-
-        return { total: images.length, loaded, failed };
+        const images = Array.from(document.images);
+        for (const image of images) image.loading = "eager";
+        await Promise.race([
+          Promise.allSettled(images.map((image) => image.decode())),
+          new Promise((resolve) => setTimeout(resolve, 3500))
+        ]);
+        return {
+          total: images.length,
+          failed: images.filter((image) => !image.complete || !image.naturalWidth).length
+        };
       })()
-    `)) as { total: number; loaded: number; failed: number };
+    `)) as { total: number; failed: number };
 
     if (imgReport.failed > 0) {
       warnings.push(`Section has ${imgReport.failed}/${imgReport.total} images that failed or timed out.`);

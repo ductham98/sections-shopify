@@ -10,6 +10,27 @@ interface ImageObject {
   preview_image?: ImageObject;
 }
 
+type ImageFilterArgument = [string, unknown] | Record<string, unknown> | number;
+
+function imageFilterOptions(args: ImageFilterArgument[]): Record<string, unknown> {
+  const options: Record<string, unknown> = Object.create(null);
+  for (const arg of args) {
+    if (Array.isArray(arg)) {
+      options[arg[0]] = arg[1];
+    } else if (typeof arg === "object") {
+      Object.assign(options, arg);
+    }
+  }
+  return options;
+}
+
+function resizeUnsplashImage(src: string, width: number | string): string {
+  if (!/^https:\/\/(images|plus)\.unsplash\.com\//.test(src)) return src;
+  const url = new URL(src);
+  url.searchParams.set("w", String(width));
+  return url.toString();
+}
+
 interface ParsedRgba {
   r: number;
   g: number;
@@ -181,7 +202,7 @@ export function registerShopifyFilters(engine: Liquid): void {
    * Filter: image_url
    * Usage: {{ product.featured_image | image_url: width: 600, height: 400 }}
    */
-  engine.registerFilter("image_url", (input: unknown, options?: { width?: number; height?: number; crop?: string; format?: string } | number) => {
+  engine.registerFilter("image_url", (input: unknown, ...args: ImageFilterArgument[]) => {
     const fallback = "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&auto=format&fit=crop&q=80";
     if (!input) return fallback;
 
@@ -195,12 +216,10 @@ export function registerShopifyFilters(engine: Liquid): void {
 
     if (!url) return fallback;
 
-    const requestedWidth = typeof options === "number" ? options : options?.width;
-    if (requestedWidth && url.includes("images.unsplash.com")) {
-      url = url.replace(/w=\d+/, `w=${requestedWidth}`);
-    }
-
-    return url;
+    const requestedWidth = typeof args[0] === "number"
+      ? args[0]
+      : Number(imageFilterOptions(args).width);
+    return requestedWidth > 0 ? resizeUnsplashImage(url, requestedWidth) : url;
   });
 
   /**
@@ -229,18 +248,14 @@ export function registerShopifyFilters(engine: Liquid): void {
     }
 
     const widthMatch = sizeStr.match(/^(\d+)x?/);
-    if (widthMatch && url.includes("images.unsplash.com")) {
-      return url.replace(/w=\d+/, `w=${widthMatch[1]}`);
-    }
-
-    return url;
+    return widthMatch ? resizeUnsplashImage(url, widthMatch[1]) : url;
   });
 
   /**
    * Filter: image_tag
    * Usage: {{ image | image_tag: class: 'my-img', loading: 'lazy' }}
    */
-  engine.registerFilter("image_tag", (input: unknown, options?: Record<string, unknown>) => {
+  engine.registerFilter("image_tag", (input: unknown, ...args: ImageFilterArgument[]) => {
     let src = "";
     let defaultAlt = "Shopify section image";
     let width: number | string | undefined;
@@ -261,7 +276,7 @@ export function registerShopifyFilters(engine: Liquid): void {
     }
 
     const attrs: string[] = [`src="${src}"`];
-    const opts = options || {};
+    const opts = imageFilterOptions(args);
     const alt = opts.alt !== undefined ? String(opts.alt) : defaultAlt;
     attrs.push(`alt="${alt.replace(/"/g, "&quot;")}"`);
 
@@ -270,10 +285,11 @@ export function registerShopifyFilters(engine: Liquid): void {
     if (opts.width || width) attrs.push(`width="${opts.width || width}"`);
     if (opts.height || height) attrs.push(`height="${opts.height || height}"`);
     if (opts.style) attrs.push(`style="${String(opts.style)}"`);
-    if (opts.sizes) attrs.push(`sizes="${String(opts.sizes)}"`);
-    if (opts.widths) {
+    if (opts.fetchpriority) attrs.push(`fetchpriority="${String(opts.fetchpriority)}"`);
+    if (opts.widths && resizeUnsplashImage(src, 1) !== src) {
       const wList = String(opts.widths).split(",").map((w) => w.trim()).filter(Boolean);
-      const srcset = wList.map((w) => `${src.replace(/w=\d+/, `w=${w}`)} ${w}w`).join(", ");
+      const srcset = wList.map((w) => `${resizeUnsplashImage(src, w)} ${w}w`).join(", ");
+      if (opts.sizes) attrs.push(`sizes="${String(opts.sizes)}"`);
       attrs.push(`srcset="${srcset}"`);
     }
 

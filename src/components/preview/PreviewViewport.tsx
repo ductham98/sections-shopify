@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { ViewportPreset } from "@/lib/preview/preview-types";
+import { ViewportPreset, VIEWPORT_PRESETS } from "@/lib/preview/preview-types";
 import { DatasetId } from "@/lib/preview/mock-data/types";
+
+export const MOBILE_CHASSIS_HEIGHT = 24;
 
 interface PreviewViewportProps {
   sectionId: string;
   viewportWidth: number;
   viewportPreset: ViewportPreset;
-  contentHeight: number;
+  viewportHeight: number;
   refreshKey: number;
   selectedDataset?: DatasetId;
   productLimit?: number;
@@ -21,7 +23,7 @@ export function PreviewViewport({
   sectionId,
   viewportWidth,
   viewportPreset,
-  contentHeight,
+  viewportHeight,
   refreshKey,
   selectedDataset = "general",
   productLimit,
@@ -30,7 +32,7 @@ export function PreviewViewport({
   fallbackHtml,
 }: PreviewViewportProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const isMobile = viewportPreset === "mobile" || viewportPreset === "small-mobile";
+  const isMobile = VIEWPORT_PRESETS[viewportPreset].type === "mobile";
 
   // Measure content height from iframe directly on load and whenever refreshed
   const measureDirect = React.useCallback(() => {
@@ -40,20 +42,24 @@ export function PreviewViewport({
       const doc = iframe.contentDocument || iframe.contentWindow?.document;
       if (doc && doc.body) {
         const root = doc.getElementById("shopify-section-preview-root") || doc.body;
-        const measured = Math.max(
-          root.scrollHeight,
-          root.offsetHeight,
-          doc.body.scrollHeight,
-          doc.body.offsetHeight,
-          doc.documentElement.scrollHeight
-        );
-        if (measured >= 20 && onHeightMeasured) {
-          onHeightMeasured(measured);
-        }
+        onHeightMeasured?.(Math.max(root.scrollHeight, root.offsetHeight));
       }
     } catch {
       // Handled gracefully via postMessage listener in parent
     }
+  }, [onHeightMeasured]);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      const { type, height } = event.data ?? {};
+      if (type === "shopify-preview-dimensions" && Number.isFinite(height) && height >= 0) {
+        onHeightMeasured?.(height);
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
   }, [onHeightMeasured]);
 
   useEffect(() => {
@@ -100,7 +106,10 @@ export function PreviewViewport({
     >
       {/* Mobile Chassis Frame (Top Notch, Speaker, Time) */}
       {isMobile && (
-        <div className="w-full h-6 bg-neutral-100/95 border-b border-neutral-200 flex items-center justify-between px-6 text-[10px] text-neutral-500 font-medium select-none shrink-0">
+        <div
+          className="w-full bg-neutral-100/95 border-b border-neutral-200 flex items-center justify-between px-6 text-[10px] text-neutral-500 font-medium select-none shrink-0"
+          style={{ height: MOBILE_CHASSIS_HEIGHT }}
+        >
           <span>9:41</span>
           <div className="w-16 h-3 bg-neutral-300/80 rounded-full" />
           <div className="flex items-center gap-1.5">
@@ -113,7 +122,7 @@ export function PreviewViewport({
       <div
         className="w-full relative bg-white overflow-hidden"
         style={{
-          height: `${Math.max(contentHeight, 100)}px`,
+          height: `${viewportHeight}px`,
         }}
       >
         <iframe

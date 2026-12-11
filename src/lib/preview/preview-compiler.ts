@@ -63,8 +63,14 @@ export async function compileSectionPreview(
 
     const extractedScripts: string[] = [];
     bodyClean = bodyClean.replace(
-      /<script\b[^>]*>([\s\S]*?)<\/script>/gi,
-      (_: string, js: string) => {
+      /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
+      (_: string, attributes: string, js: string) => {
+        const jsonScriptType = /\s+type\s*=\s*(?:"application\/json"|'application\/json'|application\/json(?=\s|$))/i;
+        if (jsonScriptType.test(attributes)) {
+          // Keep section data next to its controls so scripts can read it after sanitization.
+          const text = js.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          return `<div hidden${attributes.replace(jsonScriptType, "")}>${text}</div>`;
+        }
         if (js && js.trim()) {
           extractedScripts.push(js.trim());
         }

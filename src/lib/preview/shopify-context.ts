@@ -69,7 +69,7 @@ export function buildShopifyContext(options: ShopifyContextOptions = {}): Record
     sectionId,
     (overrides.settings as Record<string, unknown>) || {}
   );
-  const defaultBlocks = buildSectionBlocks(schema);
+  const defaultBlocks = buildSectionBlocks(schema, sectionId);
 
   const section = {
     id: sectionId,

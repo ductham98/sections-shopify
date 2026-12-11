@@ -1,5 +1,6 @@
 import { SectionSchema, SchemaBlockDef } from "./preview-types";
 import { PREVIEW_FALLBACK_IMAGES } from "@/data/preview/settings";
+import { PREVIEW_BLOCK_PHOTOS, SMART_HOME_PHOTO } from "@/data/preview/images";
 import { MockDataset } from "./mock-data/types";
 import { toShopifyFontDrop } from "./liquid-filters";
 
@@ -96,12 +97,7 @@ export function buildSectionSettings(
             settings[setting.id] = dataset.featuredProduct;
             break;
           case "image_picker":
-            settings[setting.id] = {
-              src: PREVIEW_FALLBACK_IMAGES.hero,
-              alt: "Preview image",
-              width: 1200,
-              height: 800,
-            };
+            settings[setting.id] = SMART_HOME_PHOTO;
             break;
           case "text":
           case "textarea":
@@ -168,7 +164,8 @@ export function buildSectionSettings(
  * Builds section blocks based on presets or block definitions.
  */
 export function buildSectionBlocks(
-  schema: SectionSchema | null
+  schema: SectionSchema | null,
+  sectionId?: string
 ): Array<{ id: string; type: string; settings: Record<string, unknown>; shopify_attributes: string }> {
   if (!schema) return [];
 
@@ -182,6 +179,8 @@ export function buildSectionBlocks(
   }
 
   const result: Array<{ id: string; type: string; settings: Record<string, unknown>; shopify_attributes: string }> = [];
+  const photoPreset = sectionId ? PREVIEW_BLOCK_PHOTOS[sectionId] : undefined;
+  let photoIndex = 0;
 
   const getBlockDefaults = (def?: SchemaBlockDef): Record<string, unknown> => {
     const s: Record<string, unknown> = {};
@@ -202,7 +201,20 @@ export function buildSectionBlocks(
       const baseSettings = getBlockDefaults(def);
       const mergedSettings = { ...baseSettings, ...(pb.settings || {}) };
 
-      // Enrich empty images for specific block types
+      if (photoPreset && pb.type === photoPreset.type) {
+        const photos = photoPreset.photos[photoIndex % photoPreset.photos.length];
+        photoIndex++;
+        for (const setting of def?.settings ?? []) {
+          const image = photos[setting.id as keyof typeof photos];
+          if (setting.type === "image_picker" && image && !mergedSettings[setting.id]) {
+            mergedSettings[setting.id] = image;
+          }
+        }
+        if (pb.type === "review" && !mergedSettings.image_alt) {
+          mergedSettings.image_alt = photos.image.alt;
+        }
+      }
+
       if (pb.type === "category" && !mergedSettings.image) {
         const fallbackImg = PREVIEW_FALLBACK_IMAGES.categories[idx % PREVIEW_FALLBACK_IMAGES.categories.length];
         mergedSettings.image = {

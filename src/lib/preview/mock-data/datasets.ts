@@ -1,4 +1,5 @@
 import { MockDataset, MockProduct, MockCollection, MockShop, MockRoutes, MockCart, DatasetId } from "./types";
+import { DESK_MAT_PHOTOS } from "@/data/preview/images";
 
 const SHARED_ROUTES: MockRoutes = {
   root_url: "/",
@@ -27,30 +28,18 @@ const GENERAL_PRODUCTS: MockProduct[] = [
     available: true,
     url: "/products/aura-minimal-desk-mat",
     has_only_default_variant: false,
-    featured_image: {
-      src: "https://plus.unsplash.com/premium_photo-1678074057896-eee996d4a23e",
-      alt: "Vegan Leather Desk Mat",
-      width: 900,
-      height: 600,
-    },
+    featured_image: DESK_MAT_PHOTOS[0],
     featured_media: {
       media_type: "image",
-      preview_image: {
-        src: "https://plus.unsplash.com/premium_photo-1678074057896-eee996d4a23e",
-        alt: "Vegan Leather Desk Mat",
-      },
-      alt: "Vegan Leather Desk Mat",
+      preview_image: DESK_MAT_PHOTOS[0],
+      alt: DESK_MAT_PHOTOS[0].alt,
     },
-    images: [
-      { src: "https://plus.unsplash.com/premium_photo-1678074057896-eee996d4a23e", alt: "Desk Mat" },
-    ],
-    media: [
-      {
-        media_type: "image",
-        preview_image: { src: "https://plus.unsplash.com/premium_photo-1678074057896-eee996d4a23e", alt: "Desk Mat" },
-        alt: "Desk Mat",
-      },
-    ],
+    images: DESK_MAT_PHOTOS,
+    media: DESK_MAT_PHOTOS.map((image) => ({
+      media_type: "image",
+      preview_image: image,
+      alt: image.alt,
+    })),
     variants: [
       { id: 1001, title: "Midnight Black / Standard", price: 4800, compare_at_price: 6500, available: true },
       { id: 1002, title: "Saddle Tan / Extended", price: 5400, compare_at_price: 7000, available: true },

@@ -2,8 +2,8 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 
-export const THUMBNAIL_ENGINE_VERSION = "v1.0.0";
-export const THUMBNAIL_DATASET_VERSION = "v1-general";
+export const THUMBNAIL_ENGINE_VERSION = "v1.1.0";
+export const THUMBNAIL_DATASET_VERSION = "v2-general";
 export const THUMBNAIL_DEPENDENCY_VERSION = "v1-theme-snippets";
 export const THUMBNAIL_VIEWPORT = {
   width: 1200,

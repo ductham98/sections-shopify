@@ -68,7 +68,7 @@ export function SectionCard({
                 alt={section.title}
                 onLoad={() => setImageLoaded(true)}
                 onError={() => setImageError(true)}
-                className={`w-full h-full object-cover object-top transition-all duration-300 group-hover:scale-[1.02] rounded-t-md overflow-hidden`}
+                className="w-full h-full object-cover object-center transition-all duration-300 group-hover:scale-[1.02] rounded-t-md overflow-hidden"
                 loading="lazy"
               />
             </div>

@@ -36,40 +36,40 @@
     "compositeHash": "30ab38c8f31ecca1"
   },
   "faq-contact-v1": {
-    "url": "/thumbnails/faq-contact-v1.webp?v=448c299056d65d6d",
-    "generatedAt": "2026-11-03T07:01:51.954Z",
+    "url": "/thumbnails/faq-contact-v1.webp?v=108745b221238a71",
+    "generatedAt": "2026-12-11T05:07:08.572Z",
     "sourceHash": "b1d54da53b11777d",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "448c299056d65d6d"
+    "compositeHash": "108745b221238a71"
   },
   "feature-products-v1": {
-    "url": "/thumbnails/feature-products-v1.webp?v=9733d4d565dc6c18",
-    "generatedAt": "2026-11-03T07:01:54.472Z",
+    "url": "/thumbnails/feature-products-v1.webp?v=271fa1b9591f2c91",
+    "generatedAt": "2026-12-11T05:07:09.354Z",
     "sourceHash": "cf6b4b898cb7554c",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "9733d4d565dc6c18"
+    "compositeHash": "271fa1b9591f2c91"
   },
   "hero-v1": {
-    "url": "/thumbnails/hero-v1.webp?v=a11f9daa04c572ad",
-    "generatedAt": "2026-11-03T07:01:55.490Z",
+    "url": "/thumbnails/hero-v1.webp?v=294a5b1f5330c656",
+    "generatedAt": "2026-12-11T05:07:10.867Z",
     "sourceHash": "547a9964522255da",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "a11f9daa04c572ad"
+    "compositeHash": "294a5b1f5330c656"
   },
   "newsletter-join-v1": {
     "url": "/thumbnails/newsletter-join-v1.webp?v=fb29bcc5cbe99993",
@@ -84,76 +84,76 @@
     "compositeHash": "fb29bcc5cbe99993"
   },
   "room-gallery-v1": {
-    "url": "/thumbnails/room-gallery-v1.webp?v=56cad2ef9bd7c3ac",
-    "generatedAt": "2026-11-03T07:01:58.095Z",
+    "url": "/thumbnails/room-gallery-v1.webp?v=43dcd8d307bdb474",
+    "generatedAt": "2026-12-11T05:07:14.140Z",
     "sourceHash": "6ee3455e623de58d",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "56cad2ef9bd7c3ac"
+    "compositeHash": "43dcd8d307bdb474"
   },
   "newsletter-v2": {
-    "url": "/thumbnails/newsletter-v2.webp?v=fa870f5657e4a52a",
-    "generatedAt": "2026-11-03T07:01:51.382Z",
+    "url": "/thumbnails/newsletter-v2.webp?v=05940c6b5d8e2d04",
+    "generatedAt": "2026-12-11T05:07:08.051Z",
     "sourceHash": "19ee2859f05798d8",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "fa870f5657e4a52a"
+    "compositeHash": "05940c6b5d8e2d04"
   },
   "newsletter-v1": {
-    "url": "/thumbnails/newsletter-v1.webp?v=bb11361341bdbaad",
-    "generatedAt": "2026-11-03T07:01:57.530Z",
+    "url": "/thumbnails/newsletter-v1.webp?v=c11b69b9351e67b6",
+    "generatedAt": "2026-12-11T05:07:12.984Z",
     "sourceHash": "72bb2d530e501c16",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "bb11361341bdbaad"
+    "compositeHash": "c11b69b9351e67b6"
   },
   "hero-tabs-v1": {
-    "url": "/thumbnails/hero-tabs-v1.webp?v=ed1a66def9fe8af1",
-    "generatedAt": "2026-11-03T07:01:56.086Z",
+    "url": "/thumbnails/hero-tabs-v1.webp?v=09d914e7206ed85d",
+    "generatedAt": "2026-12-11T05:07:12.096Z",
     "sourceHash": "660cc4e18e9114a4",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "ed1a66def9fe8af1"
+    "compositeHash": "09d914e7206ed85d"
   },
   "hero-tabs-v2": {
-    "url": "/thumbnails/hero-tabs-v2.webp?v=d8b4c52c46232ae5",
-    "generatedAt": "2026-11-03T08:12:59.086Z",
+    "url": "/thumbnails/hero-tabs-v2.webp?v=4bb72f37e73648a4",
+    "generatedAt": "2026-12-11T05:07:11.483Z",
     "sourceHash": "37c77ee638910e4e",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "d8b4c52c46232ae5"
+    "compositeHash": "4bb72f37e73648a4"
   },
   "banner-v1": {
-    "url": "/thumbnails/banner-v1.webp?v=d026ae2977e016c7",
-    "generatedAt": "2026-11-03T09:18:40.922Z",
+    "url": "/thumbnails/banner-v1.webp?v=65d646e9f8f817f7",
+    "generatedAt": "2026-12-11T05:07:07.510Z",
     "sourceHash": "937b51e575aadb86",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "d026ae2977e016c7"
+    "compositeHash": "65d646e9f8f817f7"
   },
   "divider-v1": {
     "url": "/thumbnails/divider-v1.webp?v=b6b525660c00433f",
@@ -168,52 +168,52 @@
     "compositeHash": "b6b525660c00433f"
   },
   "footer-v1": {
-    "url": "/thumbnails/footer-v1.webp?v=714099a84811a85d",
-    "generatedAt": "2026-11-04T09:48:55.607Z",
+    "url": "/thumbnails/footer-v1.webp?v=ae8f161512a84a2a",
+    "generatedAt": "2026-12-11T05:07:10.304Z",
     "sourceHash": "135e90f87fb9843a",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "714099a84811a85d"
+    "compositeHash": "ae8f161512a84a2a"
   },
   "product-buybox-v1": {
-    "url": "/thumbnails/product-buybox-v1.webp?v=db220b8bf98562a9",
-    "generatedAt": "2026-11-04T09:48:56.477Z",
-    "sourceHash": "14d4f280e4cc9d2d",
-    "engineVersion": "v1.0.0",
+    "url": "/thumbnails/product-buybox-v1.webp?v=f1809e280c272ace",
+    "generatedAt": "2026-12-11T05:07:13.551Z",
+    "sourceHash": "8c1c78c0f9245b8d",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "db220b8bf98562a9"
+    "compositeHash": "f1809e280c272ace"
   },
   "trust-strip-v1": {
-    "url": "/thumbnails/trust-strip-v1.webp?v=049d4ef596f6fbcd",
-    "generatedAt": "2026-11-04T09:48:57.073Z",
+    "url": "/thumbnails/trust-strip-v1.webp?v=3c78462337ea5be0",
+    "generatedAt": "2026-12-11T05:07:14.673Z",
     "sourceHash": "7afeada3cb42bc5c",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "049d4ef596f6fbcd"
+    "compositeHash": "3c78462337ea5be0"
   },
   "review-v1": {
-    "url": "/thumbnails/review-v1.webp?v=819c1229a2ddc734",
-    "generatedAt": "2026-11-04T09:48:57.682Z",
+    "url": "/thumbnails/review-v1.webp?v=a918a854f77d09de",
+    "generatedAt": "2026-12-11T05:07:15.250Z",
     "sourceHash": "dea44601d041ce9c",
-    "engineVersion": "v1.0.0",
+    "engineVersion": "v1.1.0",
     "viewport": {
       "width": 1200,
       "height": 700
     },
     "status": "ready",
-    "compositeHash": "819c1229a2ddc734"
+    "compositeHash": "a918a854f77d09de"
   },
   "divice-v1": {
     "url": "/thumbnails/divice-v1.webp?v=d4de20c9eb53b439",

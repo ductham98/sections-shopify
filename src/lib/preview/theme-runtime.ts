@@ -77,10 +77,17 @@ html, body {
   min-height: 100%;
 }
 
+.shopify-preview-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 #shopify-section-preview-root {
   display: flow-root;
+  flex: none;
   width: 100%;
-  margin: 0;
+  margin-block: auto;
   padding: 0;
   position: relative;
 }
@@ -381,27 +388,18 @@ export function getPreviewRuntimeScript(sectionId: string = "preview-section"): 
 
   function measureAndReport() {
     var root = document.getElementById('shopify-section-preview-root') || document.body;
-    var body = document.body;
-    var html = document.documentElement;
+    if (!root) return;
 
-    var height = Math.max(
-      root ? root.scrollHeight : 0,
-      root ? root.offsetHeight : 0,
-      body ? body.scrollHeight : 0,
-      body ? body.offsetHeight : 0,
-      html ? html.scrollHeight : 0,
-      html ? html.offsetHeight : 0
-    );
+    // Measure the section independently of the blank space in the viewport.
+    var height = Math.max(root.scrollHeight, root.offsetHeight);
 
-    var width = root ? root.offsetWidth : (body ? body.offsetWidth : 1200);
-
-    if (height > 20 && Math.abs(height - lastSentHeight) >= 1) {
+    if (height !== lastSentHeight) {
       lastSentHeight = height;
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({
           type: 'shopify-preview-dimensions',
           height: height,
-          width: width
+          width: root.offsetWidth
         }, '*');
       }
     }
