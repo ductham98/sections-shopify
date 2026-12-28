@@ -226,5 +226,41 @@
     },
     "status": "ready",
     "compositeHash": "d4de20c9eb53b439"
+  },
+  "hero-v2": {
+    "url": "/thumbnails/hero-v2.webp?v=b1207db749c467e9",
+    "generatedAt": "2026-12-28T04:28:49.911Z",
+    "sourceHash": "6af584628bdbb830",
+    "engineVersion": "v1.1.0",
+    "viewport": {
+      "width": 1200,
+      "height": 700
+    },
+    "status": "ready",
+    "compositeHash": "b1207db749c467e9"
+  },
+  "tab-collections-v1": {
+    "url": "/thumbnails/tab-collections-v1.webp?v=b68030c6753f6bcd",
+    "generatedAt": "2026-12-28T04:28:50.720Z",
+    "sourceHash": "0f9b642056ed45da",
+    "engineVersion": "v1.1.0",
+    "viewport": {
+      "width": 1200,
+      "height": 700
+    },
+    "status": "ready",
+    "compositeHash": "b68030c6753f6bcd"
+  },
+  "collections-collumns-v1": {
+    "url": "/thumbnails/collections-collumns-v1.webp?v=91a44d5d5590d9e6",
+    "generatedAt": "2026-12-28T04:30:56.033Z",
+    "sourceHash": "80f130b3aa7b02b3",
+    "engineVersion": "v1.1.0",
+    "viewport": {
+      "width": 1200,
+      "height": 700
+    },
+    "status": "ready",
+    "compositeHash": "91a44d5d5590d9e6"
   }
 }
