@@ -262,5 +262,17 @@
     },
     "status": "ready",
     "compositeHash": "91a44d5d5590d9e6"
+  },
+  "featured-collection-v1": {
+    "url": "/thumbnails/featured-collection-v1.webp?v=14973cb3a540e8e4",
+    "generatedAt": "2026-12-28T04:39:56.247Z",
+    "sourceHash": "59dc4a174f4b071a",
+    "engineVersion": "v1.1.0",
+    "viewport": {
+      "width": 1200,
+      "height": 700
+    },
+    "status": "ready",
+    "compositeHash": "14973cb3a540e8e4"
   }
 }
